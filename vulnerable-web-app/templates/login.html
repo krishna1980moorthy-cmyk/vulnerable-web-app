@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Login</h2>
+<div class="vuln-warning">
+    <strong>Vulnerability Targets:</strong> SQL Injection (Auth Bypass) & Weak Authentication
+</div>
+
+<form method="POST">
+    <label>Username:</label>
+    <input type="text" name="username" required>
+    
+    <label>Password:</label>
+    <input type="password" name="password" required>
+    
+    <button type="submit">Login</button>
+</form>
+
+<p><em>Hint: Try logging in as admin using the SQL Injection payload: <code>admin' OR '1'='1' -- </code> in the username field.</em></p>
+{% endblock %}

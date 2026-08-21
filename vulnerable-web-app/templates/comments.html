@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Community Comments</h2>
+<div class="vuln-warning">
+    <strong>Vulnerability Target:</strong> Stored XSS
+</div>
+
+<form method="POST">
+    <label>Leave a comment:</label>
+    <textarea name="comment" rows="4" required></textarea>
+    <button type="submit">Post Comment</button>
+</form>
+
+<hr>
+<h3>Recent Comments:</h3>
+<div>
+{% for comment in comments %}
+    <div class="comment-box">
+        <!-- INTENTIONALLY VULNERABLE - STORED XSS -->
+        <strong>{{ comment.username }}:</strong> {{ comment.comment | safe }}
+        
+        <!-- SECURE VERSION: -->
+        <!-- <strong>{{ comment.username }}:</strong> {{ comment.comment }} -->
+    </div>
+{% endfor %}
+</div>
+
+<p><em>Hint: Post a comment with an HTML payload like: <code>&lt;h1 style="color:red;"&gt;Hacked&lt;/h1&gt;</code> or a script tag. Anyone viewing this page will execute it.</em></p>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to the Cybersecurity Lab</h1>
+<p>This is a local, educational web application designed to demonstrate common web vulnerabilities in a controlled environment.</p>
+
+<h3>Available Labs:</h3>
+<ul>
+    <li><strong>SQL Injection:</strong> Try bypassing the <a href="/login">Login</a> page.</li>
+    <li><strong>Reflected XSS:</strong> Try executing scripts via the <a href="/search">Search</a> page.</li>
+    <li><strong>Stored XSS:</strong> Post persistent payloads in the <a href="/comments">Comments</a> section.</li>
+    <li><strong>IDOR:</strong> Access unauthorized data by manipulating the <a href="/profile/1">Profile</a> ID.</li>
+    <li><strong>Weak Authentication:</strong> Analyze session and password management vulnerabilities.</li>
+</ul>
+
+<p class="vuln-warning">WARNING: This application is intentionally vulnerable. Do not deploy this to a public server or expose it to the internet.</p>
+{% endblock %}

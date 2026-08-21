@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>User Profile</h2>
+<div class="vuln-warning">
+    <strong>Vulnerability Target:</strong> IDOR (Insecure Direct Object Reference)
+</div>
+
+<div style="background: #e8f4f8; padding: 15px; border-radius: 5px;">
+    <p><strong>User ID:</strong> {{ user.id }}</p>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Private Profile Info:</strong> {{ user.profile_info }}</p>
+</div>
+
+<p><em>Hint: You are currently viewing profile ID {{ user.id }}. Look at the URL (`/profile/{{ user.id }}`). What happens if you change that number to a different ID, like 1 (the admin)?</em></p>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Search Users</h2>
+<div class="vuln-warning">
+    <strong>Vulnerability Targets:</strong> SQL Injection (Data exfiltration) & Reflected XSS
+</div>
+
+<form method="GET" action="/search">
+    <input type="text" name="q" placeholder="Search usernames..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if query %}
+    <!-- INTENTIONALLY VULNERABLE - REFLECTED XSS -->
+    <!-- The "|safe" filter intentionally turns off Jinja2's auto-escaping -->
+    <h3>Results for: {{ query | safe }}</h3>
+    
+    <!-- SECURE VERSION: -->
+    <!-- <h3>Results for: {{ query }}</h3> -->
+{% endif %}
+
+<ul>
+{% for result in results %}
+    <li>{{ result.username }} - {{ result.email }}</li>
+{% else %}
+    {% if query %}
+    <li>No results found.</li>
+    {% endif %}
+{% endfor %}
+</ul>
+
+<hr>
+<h4>Testing Hints:</h4>
+<ul>
+    <li><strong>Reflected XSS:</strong> Search for: <code>&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code></li>
+    <li><strong>SQL Injection:</strong> Search for: <code>' OR 1=1 --</code></li>
+</ul>
+{% endblock %}
